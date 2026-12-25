@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Choisis ta voiture</title>
+<meta name="claude:search" content="Un garage virtuel en studio sombre où l'on fait défiler des voitures de sport, consulte leur fiche technique et choisit celle à conduire sur circuit.">
+<style>
+:root{--ivoire:#eef0f3;--gris:#7f8794;--trait:#ffffff1a;--or:#cdb282;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}html,body{background:#0f1218;color:var(--ivoire);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,sans-serif}
+body{min-height:100vh;min-height:100dvh;overflow-x:hidden;background:radial-gradient(70% 45% at 50% 40%,#2b3342 0%,#161a23 55%,#0c0e13 100%) fixed}
+body:before,body:after{content:"";position:fixed;pointer-events:none;background:#05070a66;width:46vw;height:100vh;top:0}
+body:before{left:0;clip-path:polygon(0 72%,100% 100%,0 100%)}
+body:after{right:0;clip-path:polygon(35% 0,100% 0,100% 32%)}
+h1,h2,.cond{font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn{font-size:11px;letter-spacing:.28em;text-transform:uppercase;border:1px solid #ffffff55;border-radius:99px;padding:14px 34px;transition:background .3s,color .3s}
+.btn:hover{background:var(--ivoire);color:#0f1218}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;padding:22px 26px;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+header span:last-child{color:var(--gris)}
+#intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;background:radial-gradient(80% 55% at 50% 45%,#252c3a,#0a0c10 75%);transition:opacity .8s,visibility .8s}
+#intro.off{opacity:0;visibility:hidden}
+#intro small{letter-spacing:.4em;text-transform:uppercase;color:var(--or);font-size:11px}
+#intro h1{font-size:clamp(46px,11vw,104px);line-height:.95;letter-spacing:.02em}
+#intro h1 span{display:block;animation:monte .9s .15s cubic-bezier(.2,.8,.2,1) both}
+#intro h1 span+span{animation-delay:.35s}
+#intro p{color:var(--gris);line-height:1.8;animation:monte .9s .6s both}
+#intro .btn{animation:monte .9s .8s both}
+@keyframes monte{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+main{position:relative;z-index:1;display:grid;grid-template-columns:1fr;padding:0 26px;gap:8px;max-width:1360px;margin:0 auto}
+.titre{grid-area:auto;min-height:92px}
+.titre .marque{font-size:12px;letter-spacing:.35em;color:var(--or);text-transform:uppercase}
+.titre h2{font-size:clamp(36px,9vw,58px);line-height:1;margin-top:6px}
+.titre .moteur{color:var(--gris);font-size:13px;margin-top:8px}
+#scene{position:relative;height:clamp(230px,42vh,470px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.fleche{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff40;background:#0f1218b3;font-size:26px;line-height:1;padding-bottom:4px}.fleche.g{left:-14px}.fleche.d{right:-14px}
+#auto.petit{left:10%;width:80%}
+#geant{position:absolute;left:50%;top:6%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(70px,15vw,210px);font-weight:800;color:#ffffff09;pointer-events:none}
+#halo{position:absolute;left:8%;right:8%;bottom:7%;height:22%;background:radial-gradient(50% 50% at 50% 50%,#8fa6d04d,transparent 100%)}
+#ombre{position:absolute;left:16%;right:16%;bottom:13%;height:7%;background:radial-gradient(50% 50% at 50% 50%,#000d,transparent)}
+#auto{position:absolute;inset:4% 0 15%;width:100%;height:81%;object-fit:contain;object-position:50% 100%;pointer-events:none;filter:drop-shadow(0 -2px 26px #9db4e026)}
+.entre{animation:entre .9s cubic-bezier(.16,.84,.24,1) both}
+@keyframes entre{from{opacity:0;transform:translateX(calc(var(--s)*55%)) skewX(calc(var(--s)*-7deg));filter:blur(14px)}60%{opacity:1}to{opacity:1;transform:none;filter:drop-shadow(0 -2px 26px #9db4e026)}}
+.texte{animation:monte .7s both}
+.specs{align-self:center}
+.specs h3{font-size:11px;letter-spacing:.35em;margin-bottom:14px}
+.chiffres{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.s b{display:block;font-size:30px;font-weight:300;font-variant-numeric:tabular-nums}
+.s b i{font-size:12px;font-style:normal;color:var(--gris);margin-left:4px}
+.s label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.barre{height:2px;background:var(--trait);margin:6px 0 5px}.barre u{display:block;height:100%;width:0;background:linear-gradient(90deg,#6c7d9c,var(--ivoire));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+dl{margin-top:20px;font-size:12px}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--trait)}
+dt{color:var(--gris)}dd{text-align:right}
+.choisir{display:flex;justify-content:center;padding:16px 0}
+nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px calc(20px + env(safe-area-inset-bottom))}
+nav>button{font-size:24px;padding:8px 12px;color:var(--gris)}
+#vignettes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:700px;min-width:0}
+#vignettes button{flex:0 0 86px;height:52px;opacity:.35;border-bottom:1px solid transparent;transition:opacity .3s}
+#vignettes button[aria-current=true]{opacity:1;border-color:var(--ivoire)}
+#vignettes img{width:100%;height:100%;object-fit:contain}
+#fin{position:fixed;inset:0;z-index:20;overflow:auto;background:#0b0d12f7;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;text-align:center;padding:30px 22px;visibility:hidden;opacity:0;transition:opacity .5s,visibility .5s}
+#fin.on{visibility:visible;opacity:1}
+#fin img{width:min(92vw,720px);max-height:40vh;object-fit:contain}
+#fin h2{font-size:clamp(34px,8vw,70px);line-height:1}
+#fin p{color:var(--gris);line-height:1.8}
+details{font-size:11px;color:var(--gris);max-width:520px}details a{color:var(--gris)}
+@media (min-width:960px){
+ main{grid-template-columns:240px minmax(0,1fr) 270px;grid-template-areas:"t s f" "x s f" ". c f";align-items:center;gap:0 20px}
+ .titre{grid-area:t;align-self:end}#scene{grid-area:s;height:clamp(340px,58vh,540px)}.specs{grid-area:f}.choisir{grid-area:c}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* showroom couleur */
+html{background:var(--c,#14171f)}html,body{transition:background-color .7s}
+body{background:var(--c,#14171f);--c:inherit}
+body:before{left:0;top:0;width:100%;height:100%;clip-path:none;background:radial-gradient(90% 55% at 50% 42%,#ffffff24,transparent 65%),linear-gradient(#0000 45%,#0009)}
+body:after{display:none}
+:root{--gris:#ffffffb8;--trait:#ffffff33;--or:#fff}
+main{display:flex;flex-direction:column;gap:0;max-width:1200px;padding:0 22px;align-items:stretch}
+.titre{min-height:0;text-align:center;margin-top:4px}
+.titre .marque{display:none}.titre h2{font-family:inherit;font-weight:400;font-size:clamp(17px,4.6vw,24px);letter-spacing:.34em;margin:0}
+.titre .moteur{font-size:12px;margin-top:6px}
+#scene{height:clamp(250px,50vh,500px)}
+#geant{top:14%;left:50%;color:#fff;font-weight:900;letter-spacing:.01em;line-height:1;transform:translateX(-50%) scaleY(1.45);font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif}
+#geant.texte{animation:geant .8s cubic-bezier(.16,.84,.24,1) both}
+@keyframes geant{from{opacity:0;transform:translateX(-50%) translateY(40px) scaleY(1.45)}to{opacity:1;transform:translateX(-50%) scaleY(1.45)}}
+#auto{inset:auto 0 9%;height:66%;top:25%}
+#halo{left:0;right:0;bottom:1%;height:17%;background:radial-gradient(50% 50% at 50% 50%,#0005 0 68%,#ffffff2e 69% 71%,transparent 72%)}
+#ombre{left:12%;right:12%;bottom:6%}
+.fleche{top:auto;bottom:-4px;transform:none;background:#0003;border-radius:6px;width:42px;height:34px;font-size:22px}
+.fleche.g{left:0}.fleche.d{right:0}
+.regle{height:14px;margin-top:14px;background:repeating-linear-gradient(90deg,#fff6 0 1px,transparent 1px 11px)}
+.specs{align-self:stretch;border-top:1px solid var(--trait);padding-top:14px}.specs h3{display:none}
+.chiffres{grid-template-columns:repeat(2,1fr);gap:14px 18px}.barre{display:none}
+.s{display:flex;flex-direction:column-reverse}.s label{margin-bottom:4px}.s b{font-size:28px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:14px}
+dl div{display:block;padding:8px 0}dt{font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px}dd{text-align:left;font-size:13px}
+.choisir .btn,#dire{background:#fff;color:#111;border-color:#fff}
+#vignettes button{opacity:.5}
+#fin{background:var(--c,#14171f)}
+@media (max-width:959px){#scene{height:min(80vw,52vh)}#geant{top:30%}}
+@media (min-width:960px){
+ main{display:flex}#scene{height:clamp(360px,56vh,560px)}.titre{align-self:center}
+ .chiffres{grid-template-columns:repeat(4,1fr)}dl{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* un seul écran par voiture */
+body{display:flex;flex-direction:column;height:100dvh;min-height:560px}
+header{padding:14px 22px}
+main{flex:1;min-height:0;width:100%;margin:0 auto;padding:0 18px calc(12px + env(safe-area-inset-bottom))}
+nav{display:none}
+#scene{flex:1;height:auto!important;min-height:170px}
+#geant{top:8%}#auto{top:16%;height:74%}
+@media (max-width:959px){#geant{top:30%}#auto{top:12%;height:78%}}
+.regle{margin-top:6px;height:10px;flex:none}
+.titre,.specs,.choisir{flex:none}
+.specs{padding-top:10px}
+.chiffres{grid-template-columns:repeat(4,1fr);gap:8px}
+.s label{font-size:9px;letter-spacing:.06em;white-space:nowrap}.s b{font-size:clamp(20px,6vw,30px)}.s b i{font-size:10px;margin-left:2px}
+dl{margin-top:8px;gap:0 14px}
+dl div{display:flex;padding:5px 0;gap:6px;align-items:center}dt{font-size:9px;letter-spacing:.08em;margin:0}dd{font-size:11px;margin-left:auto;text-align:right}
+@media (max-width:959px){dd .u{display:none}}
+.choisir{padding:10px 0 0}
+body.clair{--gris:#000b;--trait:#0003;--or:#111;--ivoire:#111}
+body.clair #geant{color:#111}body.clair .regle{background:repeating-linear-gradient(90deg,#0006 0 1px,transparent 1px 11px)}
+body.clair:before{background:radial-gradient(90% 55% at 50% 42%,#ffffff40,transparent 65%),linear-gradient(#0000 55%,#0002)}
+body.clair .choisir .btn{background:#111;color:#fff;border-color:#111}
+body.clair .fleche{border-color:#0006;background:#0001}
+</style></head><body>
+<div id="intro">
+<small>Noël 2026</small>
+<h1><span>Choisis</span><span>ta voiture</span></h1>
+<p>Deux tours au volant<br>Circuit de Mettet</p>
+<button class="btn" id="go">Entrer dans le garage</button>
+</div>
+<header><span>Circuit de Mettet</span><span id="compte"></span></header>
+<main>
+<div class="titre" id="titre" aria-live="polite"></div>
+<div id="scene"><div id="geant" class="cond"></div><div id="halo"></div><div id="ombre"></div><img id="auto" alt=""><button class="fleche g" aria-label="Voiture précédente">‹</button><button class="fleche d" aria-label="Voiture suivante">›</button></div>
+<div class="regle" aria-hidden="true"></div>
+<div class="specs"><h3 class="cond">Fiche technique</h3><div class="chiffres" id="chiffres"></div><dl id="liste"></dl></div>
+<div class="choisir"><button class="btn" id="veux">Choisir cette voiture</button></div>
+</main>
+<nav><button id="prec" aria-label="Voiture précédente">‹</button><div id="vignettes"></div><button id="suiv" aria-label="Voiture suivante">›</button></nav>
+<div id="fin" role="dialog" aria-label="Ton choix">
+<small style="letter-spacing:.4em;text-transform:uppercase;color:var(--or);font-size:11px">Ton choix</small>
+<img id="fimg" alt=""><h2 id="fnom"></h2>
+<p>Deux tours au volant, circuit de Mettet.</p>
+<button class="btn" id="dire">Choisir cette voiture</button>
+<button class="btn" id="retour" style="border-color:transparent">Revenir au garage</button>
+<p id="msg" role="status" style="font-size:13px"></p>
+<details><summary>Crédits photos</summary><div id="cred"></div></details>
+</div>
+<script>
+const CARS=[{"id": "alpine", "marque": "Alpine", "nom": "A110 S", "moteur": "4 cyl. en ligne turbo", "cc": 1798, "ch": 292, "nm": 320, "acc": 4.4, "vmax": 260, "kg": 1114, "trans": "Propulsion", "boite": "Double embrayage 7", "src": "Alpine_A110_S_Automesse_Ludwigsburg_2022_1X7A5946.jpg"}, {"id": "corvette", "marque": "Chevrolet", "nom": "Corvette C8", "moteur": "V8 atmosphérique", "cc": 6162, "ch": 482, "nm": 613, "acc": 3.5, "vmax": 296, "kg": 1655, "trans": "Propulsion", "boite": "Double embrayage 8", "src": "Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg"}, {"id": "cayman_s", "marque": "Porsche", "nom": "718 Cayman S", "moteur": "4 cyl. à plat turbo", "cc": 2497, "ch": 350, "nm": 420, "acc": 4.4, "vmax": 285, "kg": 1385, "trans": "Propulsion", "boite": "PDK 7", "src": "2018_Porsche_718_Cayman_S_S-A_2.5_Front.jpg"}, {"id": "r8", "marque": "Audi", "nom": "R8 V10", "moteur": "V10 atmosphérique", "cc": 5204, "ch": 620, "nm": 580, "acc": 3.1, "vmax": 331, "kg": 1595, "trans": "Intégrale", "boite": "S tronic 7", "src": "2018_Audi_R8_Coupe_V10_plus_Front.jpg"}, {"id": "gt4rs", "marque": "Porsche", "nom": "718 GT4 RS", "moteur": "6 cyl. à plat atmosphérique", "cc": 3996, "ch": 500, "nm": 450, "acc": 3.4, "vmax": 315, "kg": 1415, "trans": "Propulsion", "boite": "PDK 7", "src": null}, {"id": "vantage", "marque": "Aston Martin", "nom": "Vantage", "moteur": "V8 biturbo", "cc": 3982, "ch": 510, "nm": 685, "acc": 3.6, "vmax": 314, "kg": 1530, "trans": "Propulsion", "boite": "Automatique 8", "src": "2019_Aston_Martin_Vantage_V8_Automatic_4.0_(1).jpg"}, {"id": "gt500", "marque": "Ford", "nom": "Shelby GT500", "moteur": "V8 à compresseur", "cc": 5163, "ch": 760, "nm": 847, "acc": 3.5, "vmax": 290, "kg": 1892, "trans": "Propulsion", "boite": "Double embrayage 7", "src": null}, {"id": "gt3", "marque": "Porsche", "nom": "911 GT3", "moteur": "6 cyl. à plat atmosphérique", "cc": 3996, "ch": 510, "nm": 470, "acc": 3.4, "vmax": 318, "kg": 1435, "trans": "Propulsion", "boite": "PDK 7", "src": "Porsche_992_GT3_1X7A0323.jpg"}, {"id": "f488", "marque": "Ferrari", "nom": "488 GTB", "moteur": "V8 biturbo", "cc": 3902, "ch": 670, "nm": 760, "acc": 3.0, "vmax": 330, "kg": 1475, "trans": "Propulsion", "boite": "Double embrayage 7", "src": "2018_Ferrari_488_GTB_Spider_S-A_3.9_Front.jpg"}, {"id": "huracan", "marque": "Lamborghini", "nom": "Huracán", "moteur": "V10 atmosphérique", "cc": 5204, "ch": 610, "nm": 560, "acc": 3.2, "vmax": 325, "kg": 1422, "trans": "Intégrale", "boite": "Double embrayage 7", "src": "2017_Lamborghini_Huracan_LP610.jpg"}, {"id": "mcl", "marque": "McLaren", "nom": "600LT", "moteur": "V8 biturbo", "cc": 3799, "ch": 600, "nm": 620, "acc": 2.9, "vmax": 328, "kg": 1356, "trans": "Propulsion", "boite": "Double embrayage 7", "src": null}, {"id": "q3", "marque": "Audi", "nom": "Q3 2.0 TDI", "moteur": "4 cyl. diesel · 2019 · bleu marine", "cc": 1968, "ch": 150, "nm": 340, "acc": 9.2, "vmax": 207, "kg": 1655, "trans": "Traction", "boite": "S tronic 7", "src": null}];
+const COUL={Alpine:'#0a55b5',Chevrolet:'#a8873a',Porsche:'#787d85',Audi:'#b30c2f','Aston Martin':'#00594f',Ford:'#063a7d',Ferrari:'#cc0a12',Lamborghini:'#f4c300',McLaren:'#ee6c00'};
+function cale(){const g=$('#geant');g.style.fontSize='100px';g.style.fontSize=Math.min(100*($('#scene').clientWidth*.98)/g.scrollWidth,innerWidth<960?110:230)+'px'}
+addEventListener('resize',cale);
+const $=s=>document.querySelector(s),img=c=>`c/${c.id}.webp`;
+let i=0,calme=matchMedia('(prefers-reduced-motion:reduce)').matches,tic=0;
+const STATS=[["ch","Puissance","ch",800],["nm","Couple","Nm",900],["acc","0 à 100 km/h","s",5],["vmax","Vitesse max","km/h",340]];
+$('#chiffres').innerHTML=STATS.map(([k,l,u])=>`<div class="s"><b><span id="v-${k}">0</span><i>${u}</i></b><div class="barre"><u id="b-${k}"></u></div><label>${l}</label></div>`).join('');
+$('#vignettes').innerHTML=CARS.map((c,n)=>`<button aria-label="${c.marque} ${c.nom}" data-n="${n}"><img src="${img(c)}" alt=""></button>`).join('');
+function rejoue(e,cl){e.classList.remove(cl);void e.offsetWidth;e.classList.add(cl)}
+function montre(n,sens=1){i=(n+CARS.length)%CARS.length;const c=CARS[i],a=$('#auto');
+a.src=img(c);a.classList.toggle('petit',['gt4rs','gt500','mcl'].includes(c.id));a.alt=`${c.marque} ${c.nom}`;a.style.transform='';a.style.setProperty('--s',sens);rejoue(a,'entre');
+$('#titre').innerHTML=`<div class="texte"><div class="marque">${c.marque}</div><h2>${c.nom}</h2><div class="moteur">${c.moteur}</div></div>`;
+$('#geant').textContent=c.marque.toUpperCase();cale();document.documentElement.style.setProperty('--c',COUL[c.marque]);document.body.classList.toggle('clair',c.marque==='Lamborghini');rejoue($('#geant'),'texte');
+$('#compte').textContent=`${String(i+1).padStart(2,'0')} / ${CARS.length}`;
+$('#liste').innerHTML=[["Cylindrée",c.cc.toLocaleString('fr-BE')+' cm³'],["Poids à vide",c.kg.toLocaleString('fr-BE')+' kg'],["Transmission",c.trans],["Boîte",c.boite+'<span class="u"> rapports</span>']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+const t0=performance.now(),moi=++tic;
+STATS.forEach(([k,,,max])=>$('#b-'+k).style.width=Math.max(4,Math.min(100,(k==='acc'?(k==='acc'&&c[k]>5?0:(max-c[k]+1)/(max-1.5)):c[k]/max)*100))+'%');
+const pas=t=>{if(moi!==tic)return;const p=calme?1:Math.max(0,Math.min(1,(t-t0)/900)),e=1-(1-p)**3;
+STATS.forEach(([k])=>$('#v-'+k).textContent=k==='acc'?(c[k]*e).toFixed(1).replace('.',','):Math.round(c[k]*e));if(p<1)requestAnimationFrame(pas)};requestAnimationFrame(pas);
+document.querySelectorAll('#vignettes button').forEach((b,n)=>b.setAttribute('aria-current',n===i));
+const v=$('#vignettes'),b=v.children[i];v.scrollTo({left:b.offsetLeft-v.offsetLeft-(v.clientWidth-b.clientWidth)/2,behavior:'smooth'})}
+let x0=null,dx=0;const sc=$('#scene'),au=$('#auto');
+sc.onpointerdown=e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;sc.setPointerCapture(e.pointerId);au.classList.remove('entre')};
+sc.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;au.style.transform=`translateX(${dx}px)`};
+sc.onpointerup=sc.onpointercancel=e=>{if(x0===null)return;x0=null;if(e.type==='pointerup'&&Math.abs(dx)>50)montre(i-Math.sign(dx),-Math.sign(dx));else au.style.transform=''};
+document.querySelector('.fleche.g').onclick=()=>montre(i-1,-1);document.querySelector('.fleche.d').onclick=()=>montre(i+1,1);
+$('#go').onclick=()=>{$('#intro').classList.add('off');montre(0)};
+$('#prec').onclick=()=>montre(i-1,-1);$('#suiv').onclick=()=>montre(i+1,1);
+$('#vignettes').onclick=e=>{const b=e.target.closest('button');if(b)montre(+b.dataset.n,+b.dataset.n>i?1:-1)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')montre(i+1,1);if(e.key==='ArrowLeft')montre(i-1,-1);if(e.key==='Escape')$('#fin').classList.remove('on')});
+$('#veux').onclick=()=>{const c=CARS[i];$('#fimg').src=img(c);$('#fimg').alt=c.nom;$('#fnom').textContent=`${c.marque} ${c.nom}`;$('#msg').textContent='';$('#fin').classList.add('on')};
+$('#retour').onclick=()=>$('#fin').classList.remove('on');
+$('#dire').onclick=async()=>{const c=CARS[i],t=`J'ai choisi : ${c.marque} ${c.nom}.`;
+$('#msg').textContent='C\'est choisi ! Fais une capture d\'écran pour le confirmer.';
+try{await navigator.clipboard.writeText(t)}catch(e){}};
+$('#cred').innerHTML=CARS.filter(c=>c.src).map(c=>`<a href="https://commons.wikimedia.org/wiki/File:${c.src}" target="_blank" rel="noopener">${c.nom}</a>`).join(' · ')+' : Wikimedia Commons, images détourées. Chiffres constructeur, à titre indicatif.';
+montre(0);
+</script></body></html>
