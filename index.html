@@ -156,7 +156,7 @@ const CARS=[{"id": "alpine", "marque": "Alpine", "nom": "A110 S", "moteur": "4 c
 const COUL={Alpine:'#0a55b5',Chevrolet:'#a8873a',Porsche:'#787d85',Audi:'#b30c2f','Aston Martin':'#00594f',Ford:'#063a7d',Ferrari:'#cc0a12',Lamborghini:'#f4c300',McLaren:'#ee6c00'};
 function cale(){const g=$('#geant');g.style.fontSize='100px';g.style.fontSize=Math.min(100*($('#scene').clientWidth*.98)/g.scrollWidth,innerWidth<960?110:230)+'px'}
 addEventListener('resize',cale);
-const $=s=>document.querySelector(s),img=c=>`c/${c.id==="q3"?"q3f":["gt4rs","gt500","mcl"].includes(c.id)?c.id+"_hd":c.id}.webp`;
+const $=s=>document.querySelector(s),img=c=>`c/${c.id==="q3"?"q3f":["gt4rs","gt500","mcl"].includes(c.id)?c.id+"_v3":c.id}.webp`;
 let i=0,calme=matchMedia('(prefers-reduced-motion:reduce)').matches,tic=0;
 const STATS=[["ch","Puissance","ch",800],["nm","Couple","Nm",900],["acc","0 à 100 km/h","s",5],["vmax","Vitesse max","km/h",340]];
 $('#chiffres').innerHTML=STATS.map(([k,l,u])=>`<div class="s"><b><span id="v-${k}">0</span><i>${u}</i></b><div class="barre"><u id="b-${k}"></u></div><label>${l}</label></div>`).join('');
