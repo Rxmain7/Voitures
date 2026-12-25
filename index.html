@@ -38,9 +38,9 @@ main{position:relative;z-index:1;display:grid;grid-template-columns:1fr;padding:
 #geant{position:absolute;left:50%;top:6%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(70px,15vw,210px);font-weight:800;color:#ffffff09;pointer-events:none}
 #halo{position:absolute;left:8%;right:8%;bottom:7%;height:22%;background:radial-gradient(50% 50% at 50% 50%,#8fa6d04d,transparent 100%)}
 #ombre{position:absolute;left:16%;right:16%;bottom:13%;height:7%;background:radial-gradient(50% 50% at 50% 50%,#000d,transparent)}
-#auto{position:absolute;inset:4% 0 15%;width:100%;height:81%;object-fit:contain;object-position:50% 100%;pointer-events:none;filter:drop-shadow(0 -2px 26px #9db4e026)}
+#auto{position:absolute;inset:4% 0 15%;width:100%;height:81%;object-fit:contain;object-position:50% 100%;pointer-events:none;}
 .entre{animation:entre .9s cubic-bezier(.16,.84,.24,1) both}
-@keyframes entre{from{opacity:0;transform:translateX(calc(var(--s)*55%)) skewX(calc(var(--s)*-7deg));filter:blur(14px)}60%{opacity:1}to{opacity:1;transform:none;filter:drop-shadow(0 -2px 26px #9db4e026)}}
+@keyframes entre{from{opacity:0;transform:translateX(calc(var(--s)*55%));}60%{opacity:1}to{opacity:1;transform:none;}}
 .texte{animation:monte .7s both}
 .specs{align-self:center}
 .specs h3{font-size:11px;letter-spacing:.35em;margin-bottom:14px}
